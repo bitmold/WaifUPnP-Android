@@ -8,15 +8,35 @@ WaifUPnP is an _extremely_ lightweight Java library that allows you to:
 - check if there's an UPnP router available
 - check if a port is already mapped
 
-using literally 1 line of code, as it should be! 
+using literally 1 line of code, as it should be! <i>Note, see below, this is now 1 one line of code in addition to draconian permission logic.</i>
 
 It's as easy as:
-
-```java
-UPnP.openTCP(<port number here>);
+```kt
+val port: Int = getPort()
+UPnP.openTCP(getPort());
 ```
 
 Usage Examples are included.
+
+## Android 17 Restrictions (API 37) 
+
+### Add the new permission to `AndroidManifest.xml`
+
+If your app sets `targetSdk = 37` or higher, you can no longer open/close TCP/UDP ports on your local area network without 
+adding the permission `ACCESS_LOCAL_NETWORK` in addition to the typical `INTERNET` permission. You
+will also need to have the user approve this permission at runtime.  
+
+First, add the permission to your `AndroidManifest.xml` 
+
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+```
+
+### Obtain the rights to use the permission at runtime
+
+```kt
+```
 
 ## Usage
 
